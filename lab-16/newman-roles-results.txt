@@ -1,0 +1,101 @@
+newman
+
+Notices API (Week 16)
+
+❏ Roles
+↳ R01 login as the student
+  POST http://localhost:3001/api/auth/login [200 OK, 654B, 134ms]
+  ✓  Status is 200
+
+↳ R02 login as the teacher
+  POST http://localhost:3001/api/auth/login [200 OK, 658B, 70ms]
+  ✓  Status is 200
+  ✓  role is teacher
+
+↳ R03 login as the principal
+  POST http://localhost:3001/api/auth/login [200 OK, 664B, 68ms]
+  ✓  Status is 200
+  ✓  role is principal
+
+↳ R04 POST /api/notices with no token (401)
+  POST http://localhost:3001/api/notices [401 Unauthorized, 303B, 2ms]
+  ✓  Status is 401
+
+↳ R05 POST /api/notices with a changed token (401)
+  POST http://localhost:3001/api/notices [401 Unauthorized, 328B, 3ms]
+  ✓  Status is 401
+
+↳ R06 POST /api/notices as a student (403)
+  POST http://localhost:3001/api/notices [403 Forbidden, 317B, 2ms]
+  ✓  Status is 403
+
+↳ R07 POST /api/notices as a teacher (201)
+  POST http://localhost:3001/api/notices [201 Created, 411B, 4ms]
+  ✓  Status is 201
+
+↳ R08 DELETE the notice as a teacher (403)
+  DELETE http://localhost:3001/api/notices/6 [403 Forbidden, 317B, 2ms]
+  ✓  Status is 403
+
+↳ R09 POST comment as a student (201, pending)
+  POST http://localhost:3001/api/notices/6/comments [201 Created, 326B, 5ms]
+  ✓  Status is 201
+  ✓  status is pending
+
+↳ R10 GET comments (pending one is not listed)
+  GET http://localhost:3001/api/notices/6/comments [200 OK, 267B, 21ms]
+  ✓  Status is 200
+  ✓  no comments yet
+
+↳ R11 GET /api/comments/pending as a student (403)
+  GET http://localhost:3001/api/comments/pending [403 Forbidden, 317B, 2ms]
+  ✓  Status is 403
+
+↳ R12 GET /api/comments/pending as a teacher (200)
+  GET http://localhost:3001/api/comments/pending [200 OK, 492B, 2ms]
+  ✓  Status is 200
+
+↳ R13 PATCH approved as the student (403)
+  PATCH http://localhost:3001/api/comments/8 [403 Forbidden, 317B, 3ms]
+  ✓  Status is 403
+
+↳ R14 PATCH status maybe as a teacher (400)
+  PATCH http://localhost:3001/api/comments/8 [400 Bad Request, 324B, 1ms]
+  ✓  Status is 400
+
+↳ R15 PATCH approved as a teacher (200)
+  PATCH http://localhost:3001/api/comments/8 [200 OK, 295B, 3ms]
+  ✓  Status is 200
+
+↳ R16 GET comments (the approved one is public)
+  GET http://localhost:3001/api/notices/6/comments [200 OK, 364B, 2ms]
+  ✓  Status is 200
+  ✓  comment listed
+
+↳ R17 PATCH the same comment again (404)
+  PATCH http://localhost:3001/api/comments/8 [404 Not Found, 318B, 2ms]
+  ✓  Status is 404
+
+↳ R18 DELETE the notice as the principal (204)
+  DELETE http://localhost:3001/api/notices/6 [204 No Content, 166B, 3ms]
+  ✓  Status is 204
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                23 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 563ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.75kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 18ms [min: 1ms, max: 134ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘

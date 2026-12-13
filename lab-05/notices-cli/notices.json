@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "title": "Library hours extended",
+    "message": "Open until 9 PM during midterm week."
+  },
+  {
+    "id": 2,
+    "title": "Enrollment reminder",
+    "message": "Last day to add or drop is Friday."
+  }
+]

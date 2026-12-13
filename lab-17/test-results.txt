@@ -1,0 +1,8 @@
+$ npm test
+> notices-api-pg@1.0.0 test
+> jest --runInBand
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        0.478 s, estimated 1 s
+Ran all test suites.

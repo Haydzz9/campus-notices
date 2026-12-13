@@ -1,0 +1,86 @@
+Run against a local PostgreSQL 16 copy of the notices table (Supabase was not reachable from my workspace). Same code, same collection.
+The only change from Lab 6: search is now GET /api/notices/search?search=lib.
+
+newman
+
+Notices API
+
+→ 1 GET all notices
+  GET http://localhost:3001/api/notices [200 OK, 762B, 37ms]
+  ✓  Status is 200
+  ✓  Body is an array
+
+→ 2 GET notice 1
+  GET http://localhost:3001/api/notices/1 [200 OK, 392B, 6ms]
+  ✓  Status is 200
+  ✓  Has id 1
+
+→ 3 GET unknown id (404)
+  GET http://localhost:3001/api/notices/999 [404 Not Found, 303B, 3ms]
+  ✓  Status is 404
+  ✓  Error message is a string
+
+→ 4 POST valid notice
+  POST http://localhost:3001/api/notices [201 Created, 391B, 9ms]
+  ✓  Status is 201
+  ✓  Response has a numeric id
+
+→ 5 POST empty title (400)
+  POST http://localhost:3001/api/notices [400 Bad Request, 306B, 2ms]
+  ✓  Status is 400
+  ✓  Error message is a string
+
+→ 6 POST no body (400)
+  POST http://localhost:3001/api/notices [400 Bad Request, 306B, 2ms]
+  ✓  Status is 400
+  ✓  Error message is a string
+
+→ 7 PUT notice 1 valid
+  PUT http://localhost:3001/api/notices/1 [200 OK, 394B, 3ms]
+  ✓  Status is 200
+  ✓  Title was updated
+
+→ 8 PUT unknown id (404)
+  PUT http://localhost:3001/api/notices/999 [404 Not Found, 303B, 3ms]
+  ✓  Status is 404
+  ✓  Error message is a string
+
+→ 9 PUT empty title (400)
+  PUT http://localhost:3001/api/notices/1 [400 Bad Request, 306B, 3ms]
+  ✓  Status is 400
+  ✓  Error message is a string
+
+→ 10 DELETE unknown id (404)
+  DELETE http://localhost:3001/api/notices/999 [404 Not Found, 303B, 3ms]
+  ✓  Status is 404
+  ✓  Error message is a string
+
+→ 11 DELETE existing notice (204)
+  DELETE http://localhost:3001/api/notices/6 [204 No Content, 166B, 2ms]
+  ✓  Status is 204
+  ✓  Body is empty
+
+→ 12 GET search /search?search=lib
+  GET http://localhost:3001/api/notices/search?search=lib [200 OK, 396B, 4ms]
+  ✓  Status is 200
+  ✓  Matches contain lib
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              12 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              12 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              24 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 242ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.17kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 2ms, max: 37ms, s.d.: 9ms] │
+└─────────────────────────────────────────────────────────────┘

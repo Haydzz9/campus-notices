@@ -1,0 +1,3 @@
+W3C Nu HTML Checker (same engine as validator.w3.org), run on lab-01/campus-notices/index.html
+
+Document checking completed. No errors or warnings to show.

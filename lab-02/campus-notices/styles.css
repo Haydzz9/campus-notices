@@ -1,0 +1,93 @@
+:root {
+  --brand: #1d4e89;
+  --brand-dark: #163b69;
+  --brand-soft: #e0ecf8;
+  --surface: #ffffff;
+  --page: #f4f7fa;
+  --text: #1f2933;
+  --border: #d9e2ec;
+  --on-brand: #ffffff;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+}
+
+/* Header, main column, notice cards, footer */
+header {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 1rem 1.5rem;
+}
+
+main {
+  max-width: 45rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  background: var(--brand-soft);
+  border-radius: 4px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Links, nav, table, form */
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { display: inline-block; margin-right: 1rem; }
+nav a { color: var(--on-brand); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+th { background: var(--brand-soft); }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--brand); }
+
+button {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.625rem 1.25rem;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: var(--brand-dark); }
+
+/* Debugging note (Step 6)
+   I added "p { color: red; }" at the bottom of this file. It turned every
+   paragraph red, including the .meta line. The rule won because a rule written
+   for the element itself always beats a colour that is only inherited from body,
+   and when two rules tie on specificity the later one wins (order).
+   The fix was to scope the rule to the one place I wanted it, with a class
+   selector such as ".alert p", instead of using !important. Then I deleted it. */

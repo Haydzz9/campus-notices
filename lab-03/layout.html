@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout practical</title>
+<style>
+/*
+  NOTE: The brief says "reproduce the layout your instructor shows you".
+  The instructor's layout is not on the course page, so this file uses a common
+  six-box page: A is a full-width banner, B and C sit side by side under it,
+  D is a tall column, E and F are a full-width bottom row.
+  Change the two layouts below to match what your instructor shows.
+*/
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+h2 { margin: 1.5rem 0 0.5rem; }
+.box { padding: 1rem; color: #fff; font-weight: 700; text-align: center; border-radius: 6px; min-height: 4rem; display: grid; place-items: center; }
+.a { background: #1d4e89; } .b { background: #2e7d32; } .c { background: #c62828; }
+.d { background: #6a1b9a; } .e { background: #ef6c00; } .f { background: #00838f; }
+
+/* ---------- Version 1: Flexbox ---------- */
+.flex { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.flex .a { flex: 1 1 100%; }
+.flex .left { flex: 3 1 0; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.flex .left .row { display: flex; gap: 0.5rem; }
+.flex .left .row .box { flex: 1; }
+.flex .d { flex: 1 1 0; }
+.flex .e, .flex .f { flex: 1 1 calc(50% - 0.25rem); }
+
+/* ---------- Version 2: Grid ---------- */
+.grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-areas:
+    "a a a a"
+    "b c d d"
+    "e e f f";
+}
+.grid .a { grid-area: a; } .grid .b { grid-area: b; } .grid .c { grid-area: c; }
+.grid .d { grid-area: d; } .grid .e { grid-area: e; } .grid .f { grid-area: f; }
+
+/*
+  Which one was easier? Grid was easier for this layout, because I could draw the
+  whole page in grid-template-areas and put each box in its place. With Flexbox I
+  needed extra wrapper elements and a column inside a row to get the same shape.
+*/
+</style>
+</head>
+<body>
+<h1>Layout practical</h1>
+
+<h2>Flexbox version</h2>
+<div class="flex">
+  <div class="box a">A</div>
+  <div class="left">
+    <div class="row"><div class="box b">B</div><div class="box c">C</div></div>
+  </div>
+  <div class="box d">D</div>
+  <div class="box e">E</div>
+  <div class="box f">F</div>
+</div>
+
+<h2>Grid version</h2>
+<div class="grid">
+  <div class="box a">A</div>
+  <div class="box b">B</div>
+  <div class="box c">C</div>
+  <div class="box d">D</div>
+  <div class="box e">E</div>
+  <div class="box f">F</div>
+</div>
+</body>
+</html>

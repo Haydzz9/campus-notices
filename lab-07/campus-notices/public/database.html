@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database | Campus Notices</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<style>
+body { grid-template-columns: 1fr; grid-template-areas: none; }
+main { max-width: 68.75rem; margin: 0 auto; width: 100%; padding: 0 1rem; grid-area: auto; }
+header, footer { grid-area: auto; }
+code { background: var(--brand-soft); padding: 0.1rem 0.35rem; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+<h1>Campus Notices</h1>
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html">Notices</a></li>
+<li><a href="database.html">Database</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<h2>The notices table (Week 7)</h2>
+<p>This page shows the table that <code>queries.sql</code> creates in PostgreSQL. The website itself is still using the in-memory API from Week 6. It connects to this table in Week 8.</p>
+
+<h3>Columns</h3>
+<table>
+<thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>SERIAL</td><td>Primary key, filled in by the database</td></tr>
+<tr><td>title</td><td>VARCHAR(120)</td><td>Required. CHECK: not empty after trimming spaces</td></tr>
+<tr><td>message</td><td>TEXT</td><td>Required</td></tr>
+<tr><td>pinned</td><td>BOOLEAN</td><td>Required, default false</td></tr>
+<tr><td>created_at</td><td>TIMESTAMPTZ</td><td>Required, default now()</td></tr>
+</tbody>
+</table>
+
+<h3>Rows after the sample INSERT</h3>
+<p>A copy of the first <code>SELECT * FROM notices</code> result from <code>query-run-output.txt</code> (a local PostgreSQL 16 run). It is typed in, not read live.</p>
+<table>
+<thead><tr><th scope="col">id</th><th scope="col">title</th><th scope="col">message</th><th scope="col">pinned</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Library hours extended</td><td>Open until 9 PM.</td><td>false</td></tr>
+<tr><td>2</td><td>Foundation Day program</td><td>Gym, 8 AM.</td><td>true</td></tr>
+<tr><td>3</td><td>Enrollment deadline</td><td>Submit forms by Friday.</td><td>true</td></tr>
+<tr><td>4</td><td>Lost umbrella</td><td>Found near Room 102.</td><td>false</td></tr>
+</tbody>
+</table>
+<p>Your own Supabase Table Editor screenshot goes next to this page when you present.</p>
+</main>
+<footer>
+<p>College of Computer Science, DMMMSU-SLUC</p>
+</footer>
+</body>
+</html>

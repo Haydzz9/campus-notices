@@ -1,0 +1,129 @@
+Run against a local PostgreSQL 16 after `node seed.js` (Supabase was not reachable from my workspace). Reseed before every run.
+
+newman
+
+Notices API (Week 11)
+
+→ 01 GET /api/categories
+  GET http://localhost:3001/api/categories [200 OK, 345B, 35ms]
+  ✓  Status is 200
+  ✓  3 categories
+
+→ 02 POST /api/categories existing name (409)
+  POST http://localhost:3001/api/categories [409 Conflict, 300B, 10ms]
+  ✓  Status is 409
+  ✓  Has an error message
+
+→ 03 GET /api/notices with category names
+  GET http://localhost:3001/api/notices [200 OK, 970B, 9ms]
+  ✓  Status is 200
+  ✓  4 notices
+  ✓  Lost umbrella has a null category
+  ✓  Library notice is academic
+
+→ 04 GET /api/notices?category=events&pinned=true
+  GET http://localhost:3001/api/notices?category=events&pinned=true [200 OK, 487B, 6ms]
+  ✓  Status is 200
+  ✓  Only Foundation Day
+
+→ 05 GET /api/notices?limit=2&page=2
+  GET http://localhost:3001/api/notices?limit=2&page=2 [200 OK, 651B, 3ms]
+  ✓  Status is 200
+  ✓  Second page has 2 notices
+  ✓  X-Total-Count is 4
+
+→ 06 GET /api/notices?sort=oldest
+  GET http://localhost:3001/api/notices?sort=oldest [200 OK, 970B, 3ms]
+  ✓  Status is 200
+  ✓  Oldest first
+
+→ 07 GET /api/notices?search=library
+  GET http://localhost:3001/api/notices?search=library [200 OK, 496B, 4ms]
+  ✓  Status is 200
+  ✓  One match
+
+→ 08 POST /api/notices category_id 99 (400)
+  POST http://localhost:3001/api/notices [400 Bad Request, 337B, 4ms]
+  ✓  Status is 400
+  ✓  Has an error message
+
+→ 09 GET /api/notices/abc (400)
+  GET http://localhost:3001/api/notices/abc [400 Bad Request, 299B, 9ms]
+  ✓  Status is 400
+  ✓  Has an error message
+
+→ 10 GET /api/notices/9999 (404)
+  GET http://localhost:3001/api/notices/9999 [404 Not Found, 303B, 7ms]
+  ✓  Status is 404
+  ✓  Has an error message
+
+→ 11 POST /api/notices/1/comments person_id 4 (201 pending)
+  POST http://localhost:3001/api/notices/1/comments [201 Created, 343B, 4ms]
+  ✓  Status is 201
+  ✓  Status is pending
+
+→ 12 GET /api/notices/1/comments (pending hidden)
+  GET http://localhost:3001/api/notices/1/comments [200 OK, 395B, 3ms]
+  ✓  Status is 200
+  ✓  Pending comment is not listed
+  ✓  Approved comment has an author
+
+→ 13 GET /api/comments/pending
+  GET http://localhost:3001/api/comments/pending [200 OK, 633B, 2ms]
+  ✓  Status is 200
+  ✓  Queue contains the new comment
+
+→ 14 PATCH /api/comments/ID status maybe (400)
+  PATCH http://localhost:3001/api/comments/5 [400 Bad Request, 324B, 2ms]
+  ✓  Status is 400
+  ✓  Has an error message
+
+→ 15 PATCH /api/comments/ID approved (200)
+  PATCH http://localhost:3001/api/comments/5 [200 OK, 295B, 10ms]
+  ✓  Status is 200
+  ✓  Now approved
+
+→ 16 PATCH same comment again (404)
+  PATCH http://localhost:3001/api/comments/5 [404 Not Found, 318B, 3ms]
+  ✓  Status is 404
+  ✓  Has an error message
+
+→ 17 GET /api/notices/1/comments (now public)
+  GET http://localhost:3001/api/notices/1/comments [200 OK, 508B, 2ms]
+  ✓  Status is 200
+  ✓  New comment is listed
+
+→ 18 POST comment with an empty body (400)
+  POST http://localhost:3001/api/notices/1/comments [400 Bad Request, 301B, 3ms]
+  ✓  Status is 400
+  ✓  Has an error message
+
+→ 19 POST comment on notice 99 (400)
+  POST http://localhost:3001/api/notices/99/comments [400 Bad Request, 340B, 7ms]
+  ✓  Status is 400
+  ✓  Has an error message
+
+→ 20 DELETE /api/categories/1 while in use (400)
+  DELETE http://localhost:3001/api/categories/1 [400 Bad Request, 337B, 6ms]
+  ✓  Status is 400
+  ✓  Has an error message
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              20 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              20 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              44 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 387ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 3.2kB (approx)                         │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 2ms, max: 35ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

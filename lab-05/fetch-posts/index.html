@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posts</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+input { width: 100%; padding: 0.5rem; font: inherit; }
+#posts { display: grid; gap: 1rem; margin-top: 1rem; }
+article { border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; background: #fff; }
+article h3 { margin-top: 0; text-transform: capitalize; }
+#status { min-height: 1.5em; }
+</style>
+</head>
+<body>
+<h1>Posts</h1>
+<input id="search" placeholder="Search by title...">
+<p id="status" role="status"></p>
+<div id="posts"></div>
+<script src="app.js"></script>
+</body>
+</html>

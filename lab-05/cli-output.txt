@@ -1,0 +1,19 @@
+$ node -v
+v22.23.5
+
+$ node hello.js one two
+Hello from Node!
+Arguments: [ 'one', 'two' ]
+
+$ node cli.js list
+1. Library hours extended: Open until 9 PM during midterm week.
+
+$ node cli.js add "Enrollment reminder" "Last day to add or drop is Friday."
+Added notice 2.
+
+$ node cli.js list
+1. Library hours extended: Open until 9 PM during midterm week.
+2. Enrollment reminder: Last day to add or drop is Friday.
+
+$ node cli.js add
+Usage: node cli.js add "Title" "Message"

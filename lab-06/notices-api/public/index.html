@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Notices</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<h1>Campus Notices</h1>
+<nav aria-label="Main">
+<ul>
+<li><a href="#notices">Notices</a></li>
+<li><a href="#deadlines">Deadlines</a></li>
+<li><a href="#submit">Post a notice</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section id="notices">
+<h2>Latest notices</h2>
+<div class="toolbar">
+<input type="search" id="search" placeholder="Search notices by title" aria-label="Search notices">
+</div>
+<p id="status" role="status"></p>
+<div class="notices" id="notice-list"></div>
+</section>
+
+<section id="submit">
+<h2 id="form-title">Post a notice</h2>
+<form id="notice-form" novalidate>
+<p>
+<label for="title">Title</label><br>
+<input type="text" id="title" name="title" maxlength="100">
+</p>
+<p>
+<label for="message">Message</label><br>
+<textarea id="message" name="message" rows="4"></textarea>
+</p>
+<p id="form-error" class="error" role="alert"></p>
+<div class="actions">
+<button type="submit" id="save">Post notice</button>
+<button type="button" id="cancel" class="secondary" hidden>Cancel</button>
+</div>
+</form>
+</section>
+</main>
+<aside id="deadlines">
+<h2>Upcoming deadlines</h2>
+<table>
+<caption>Deadlines this month</caption>
+<thead>
+<tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
+</thead>
+<tbody>
+<tr><td>Enrolment ends</td><td>20 January</td></tr>
+<tr><td>Programming contest registration</td><td>25 January</td></tr>
+<tr><td>Midterm clearance submission</td><td>30 January</td></tr>
+</tbody>
+</table>
+</aside>
+<footer>
+<p>College of Computer Science, DMMMSU-SLUC</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "csae104-notices-board",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix notices-ui install && npm --prefix notices-ui run build && npm --prefix notices-api-pg install",
+    "start": "node notices-api-pg/server.js"
+  }
+}

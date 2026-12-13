@@ -1,0 +1,22 @@
+--- Break on purpose: middleware/validateNotice.js, status(400) changed to status(200) ---
+
+> notices-api-pg@1.0.0 test
+> jest --runInBand
+FAIL tests/notices.test.js
+  ● POST /api/notices › rejects an empty title with 400
+    expect(received).toBe(expected) // Object.is equality
+    Expected: 400
+    Received: 200
+      35 |       .send({ title: "", message: "World" });
+      36 |
+    > 37 |     expect(res.status).toBe(400);
+         |                        ^
+      38 |     expect(res.body.error).toBeDefined();
+      39 |   });
+      40 |
+      at Object.toBe (tests/notices.test.js:37:24)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        0.58 s, estimated 1 s
+Ran all test suites.

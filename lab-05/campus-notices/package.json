@@ -1,0 +1,7 @@
+{
+  "name": "campus-notices",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js"
+  }
+}

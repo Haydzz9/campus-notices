@@ -1,0 +1,156 @@
+:root {
+  --brand: #1d4e89;
+  --brand-dark: #163b69;
+  --brand-soft: #e0ecf8;
+  --surface: #ffffff;
+  --page: #f4f7fa;
+  --text: #1f2933;
+  --border: #d9e2ec;
+  --on-brand: #ffffff;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- Mobile-first base (phone layout) ---------- */
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  display: grid;
+  gap: 1rem;
+}
+body > * { min-width: 0; } /* lets grid children shrink instead of overflowing */
+
+img { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; } /* a wide table scrolls inside itself */
+
+header {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a { color: var(--on-brand); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 68.75rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+aside { padding: 0 1rem; }
+
+.notices {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr; /* phone: one column */
+}
+
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0; /* the grid gap now handles the spacing */
+}
+
+.tag {
+  background: var(--brand-soft);
+  border-radius: 4px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+th { background: var(--brand-soft); }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--brand); }
+
+button {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem; /* tall enough to tap */
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: var(--brand-dark); }
+
+footer { text-align: center; padding: 1rem; }
+
+/* ---------- Tablet: two columns ---------- */
+@media (min-width: 600px) {
+  .notices { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Laptop and desktop: three columns + sidebar ---------- */
+@media (min-width: 960px) {
+  .notices { grid-template-columns: repeat(3, 1fr); }
+  header { padding: 1.5rem 2rem; }
+
+  body {
+    grid-template-columns: 1fr 300px;
+    grid-template-areas:
+      "header header"
+      "main   aside"
+      "footer footer";
+  }
+  header { grid-area: header; }
+  main   { grid-area: main; margin: 0; max-width: none; }
+  aside  { grid-area: aside; padding-right: 1rem; }
+  footer { grid-area: footer; }
+}
+
+/* Challenge (optional): the same notices grid with no media query at all.
+   repeat(auto-fit, minmax(260px, 1fr)) makes as many columns as fit, each at
+   least 260px wide, and shares the leftover space between them. A media query
+   is still needed for things that are not a column count, such as moving the
+   deadlines into a sidebar or changing the header padding.
+   .notices { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } */
+
+/* ---------- Added from Lab 4 on: the page becomes interactive ---------- */
+.toolbar { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+@media (min-width: 600px) { .toolbar { grid-template-columns: 2fr 1fr; } }
+.session { color: var(--on-brand); display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.session a { color: var(--on-brand); }
+.session button { padding: 0.25rem 0.75rem; background: transparent; border: 1px solid var(--on-brand); }
+.session button:hover { background: var(--brand-dark); }
+#status, .empty { color: #52606d; margin: 0 0 1rem; }
+.error { color: #b8453a; }
+.ok { color: #1f7a5c; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+.actions button { padding: 0.35rem 0.9rem; }
+button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+button.secondary:hover { background: var(--brand-soft); }
+button.danger { background: #b8453a; }
+button.danger:hover { background: #8f3229; }
+.pin { background: #fff3c4; border-radius: 4px; padding: 0.125rem 0.5rem; font-size: 0.85rem; }
+.notice h3 { margin-top: 0; }

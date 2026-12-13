@@ -1,0 +1,12 @@
+8
+Hello, Ana
+false
+[ 'Coffee sachet', 'Biscuit', 'Softdrink', 'Candy' ]
+[
+  { name: 'Coffee sachet', price: 8 },
+  { name: 'Biscuit', price: 12 },
+  { name: 'Candy', price: 2 }
+]
+47
+Library hours
+{ id: 1, title: 'Library hours', pinned: false } { id: 1, title: 'Library hours', pinned: true }

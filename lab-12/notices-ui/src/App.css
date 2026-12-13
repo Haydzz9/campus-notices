@@ -1,0 +1,26 @@
+:root {
+  --brand: #1d4e89;
+  --brand-soft: #e0ecf8;
+  --page: #f4f7fa;
+  --surface: #fff;
+  --text: #1f2933;
+  --border: #d9e2ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; background: var(--page); color: var(--text); }
+header { background: var(--brand); color: #fff; padding: 1rem 1.5rem; }
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: 0.25rem 0 0; }
+main { max-width: 700px; margin: 0 auto; padding: 1rem; }
+footer { text-align: center; padding: 1rem; color: #52606d; }
+
+.notice { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 0 0 1rem; }
+.notice h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.notice p { margin: 0.5rem 0; }
+.notice small { color: #52606d; }
+
+.label { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-transform: capitalize; }
+.label.academic { background: #dbeafe; color: #1e40af; }
+.label.events { background: #dcfce7; color: #166534; }
+.label.urgent { background: #fee2e2; color: #991b1b; }
+.label.lost-and-found { background: #fef3c7; color: #92400e; }

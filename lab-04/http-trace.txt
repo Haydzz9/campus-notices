@@ -1,0 +1,38 @@
+CSAE 104 - Lab 4: HTTP trace
+Student: Haydee D. Limson
+
+Step 1. First request for https://example.com
+  Request URL:      https://example.com/
+  Request Method:   GET
+  Status Code:      200 OK
+  Content-Type:     text/html (with charset=UTF-8)
+
+Step 2. https://jsonplaceholder.typicode.com/posts/1
+  Content-Type:     application/json; charset=utf-8
+  Difference from example.com: example.com sends text/html, which the browser
+  draws as a page, while the API sends application/json, which is data for a
+  program to read.
+
+QUESTIONS
+
+1. What are the method, status code and Content-Type of the first request for
+   https://example.com?
+   The method is GET, the status code is 200 (OK), and the Content-Type is
+   text/html.
+
+2. What status code do you get for https://jsonplaceholder.typicode.com/posts/9999,
+   and what does it mean?
+   404 Not Found. The server understood the request, but there is no post with
+   id 9999, so it has nothing to return (the body is an empty object {}).
+   Visiting https://example.com/nothing-here also gives a 404, but with an HTML
+   error page, because that server answers with a page and not with JSON.
+
+3. Why does a browser make several requests to show one page?
+   The first response is only the HTML. While reading it, the browser finds
+   other files that the page needs, such as the stylesheet, scripts, images and
+   fonts, and each of those is a separate file with its own URL. So the browser
+   sends one more request for each of them. This is also why a misspelled
+   stylesheet name shows a 404 row for styles.css while the page itself still
+   loads with a 200.
+
+Network tab screenshot: attach your own (one 200 row and one 404 row together).

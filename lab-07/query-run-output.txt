@@ -1,0 +1,71 @@
+=== Run 1: file from top to bottom ===
+                                                                 version                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+(1 row)
+
+              now              
+-------------------------------
+ 2026-12-13 10:52:17.324358+00
+(1 row)
+
+ table_name 
+------------
+(0 rows)
+
+psql:queries.sql:14: NOTICE:  table "notices" does not exist, skipping
+       conname       |            pg_get_constraintdef             
+---------------------+---------------------------------------------
+ notices_title_check | CHECK ((length(TRIM(BOTH FROM title)) > 0))
+ notices_pkey        | PRIMARY KEY (id)
+(2 rows)
+
+ id |         title          |         message         | pinned |          created_at           
+----+------------------------+-------------------------+--------+-------------------------------
+  1 | Library hours extended | Open until 9 PM.        | f      | 2026-12-13 10:52:17.331937+00
+  2 | Foundation Day program | Gym, 8 AM.              | t      | 2026-12-13 10:52:17.331937+00
+  3 | Enrollment deadline    | Submit forms by Friday. | t      | 2026-12-13 10:52:17.331937+00
+  4 | Lost umbrella          | Found near Room 102.    | f      | 2026-12-13 10:52:17.331937+00
+(4 rows)
+
+ id |         title          
+----+------------------------
+  2 | Foundation Day program
+  3 | Enrollment deadline
+(2 rows)
+
+         title          
+------------------------
+ Library hours extended
+(1 row)
+
+ id |         title          |         message         | pinned |          created_at           
+----+------------------------+-------------------------+--------+-------------------------------
+  1 | Library hours extended | Open until 9 PM.        | f      | 2026-12-13 10:52:17.331937+00
+  2 | Foundation Day program | Gym, 8 AM.              | t      | 2026-12-13 10:52:17.331937+00
+  3 | Enrollment deadline    | Submit forms by Friday. | t      | 2026-12-13 10:52:17.331937+00
+(3 rows)
+
+ id |         title          |          created_at           
+----+------------------------+-------------------------------
+  5 | Lost umbrella          | 2026-12-13 10:52:17.333774+00
+  1 | Library hours extended | 2026-12-13 10:52:17.331937+00
+  3 | Enrollment deadline    | 2026-12-13 10:52:17.331937+00
+  2 | Foundation Day program | 2026-12-13 10:52:17.331937+00
+(4 rows)
+
+
+=== Row count (expect 4) ===
+     4
+
+=== Break rule 1 (NULL title) ===
+ERROR:  null value in column "title" of relation "notices" violates not-null constraint
+DETAIL:  Failing row contains (6, null, No title, f, 2026-12-13 10:52:17.39571+00).
+=== Break rule 2 (blank title) ===
+ERROR:  new row for relation "notices" violates check constraint "notices_title_check"
+DETAIL:  Failing row contains (7,  , Blank title, f, 2026-12-13 10:52:17.426313+00).
+
+=== DROP TABLE, then run the file again ===
+psql:queries.sql:14: NOTICE:  table "notices" does not exist, skipping
+                4
+
